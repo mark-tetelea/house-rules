@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>House Rules</title>
+    <meta
+      name="description"
+      content="Chess with strange rules: Scrambled, Zombies, Double Move, Reshuffle, Vampiric, Foggy, Secret King and the team modes 2v2 and 2v1. Play friends on one device or online, or a hand-written bot."
+    />
+    <meta name="theme-color" content="#f6f1e8" />
+    <script>
+      // Light or dark before the first paint, so a dark device never flashes light (settings.ts keeps it right later).
+      try {
+        var t = JSON.parse(localStorage.getItem('chessparty.settings') || '{}').theme || 'auto';
+        var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/house-rules/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Caprasimo&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/house-rules/assets/index-FsT9x4NZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/house-rules/assets/index-BeeOkQEn.css">
+  </head>
+  <body>
+    <!-- ================= Homescreen ================= -->
+    <!-- Four tabs, each with its own address: Play (#, the default), Modes (#modes), Bot lab (#bot-lab), Profile (#profile). -->
+    <div id="home-view" class="view home-view" hidden>
+      <header class="home-head">
+        <div class="wordmark">
+          <h1>House Rules</h1>
+          <p class="wordmark-line">Chess with strange rules.</p>
+        </div>
+        <!-- A small board that quietly plays the mode demos by itself (live-board.ts). Decoration only. -->
+        <div id="live-board" class="live-board"></div>
+        <a href="#profile" class="profile-chip" data-profile-chip aria-label="Your profile"></a>
+      </header>
+
+      <!-- On a phone this sits at the bottom of the screen, like an app's tab bar. -->
+      <nav class="home-tabs" aria-label="Sections">
+        <a href="#" class="home-tab" data-tab="play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          <span>Play</span>
+        </a>
+        <a href="#modes" class="home-tab" data-tab="modes">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" />
+            <rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Modes</span>
+        </a>
+        <a href="#bot-lab" class="home-tab" data-tab="bot-lab">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.2" /><circle cx="6" cy="18.5" r="2.2" /><circle cx="18" cy="18.5" r="2.2" />
+            <circle cx="12" cy="18.5" r="2.2" /><path d="M12 7.2v9.1M11 7l-4.2 9.4M13 7l4.2 9.4" />
+          </svg>
+          <span>Bot lab</span>
+        </a>
+        <a href="#profile" class="home-tab" data-tab="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 19.5c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4" /></svg>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <main class="home">
+        <!-- ---------- Play: the chosen mode and who you play, then start ---------- -->
+        <section id="page-play" class="home-page play-page" data-page="play" aria-label="Play" hidden>
+          <div class="mode-hero">
+            <div id="mode-hero-diagram" class="mode-hero-diagram"></div>
+            <div class="mode-hero-text">
+              <h2 id="setup-mode-name" class="setup-mode-name"></h2>
+              <p id="setup-mode-summary" class="mode-hero-summary"></p>
+              <ul id="setup-mode-rules" class="rule-list"></ul>
+              <div class="mode-hero-links">
+                <a href="#modes" class="btn btn-small">Change mode</a>
+                <button id="setup-demo" type="button" class="demo-link">Watch a 10-second demo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-panel" role="group" aria-label="Game setup">
+            <div class="field">
+              <span class="field-label" id="opponent-label">Opponent</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="opponent-label">
+                <label id="opponent-bot"><input type="radio" name="opponent" value="bot" /><span>The bot</span></label>
+                <label title="Take turns on this device"
+                  ><input type="radio" name="opponent" value="friend" /><span data-team-text="This device">Friend, here</span></label
+                >
+                <label id="opponent-online" title="Send a friend a link and play on two devices"
+                  ><input type="radio" name="opponent" value="online" /><span data-team-text="Online">Friend, online</span></label
+                >
+              </div>
+            </div>
+
+            <!-- Team modes: who sits in each seat (you, a friend, or the bot). -->
+            <div id="seats-field" class="field" hidden>
+              <span class="field-label" id="seats-label">Seats</span>
+              <div id="seat-rows" class="seat-rows" role="group" aria-labelledby="seats-label"></div>
+              <p id="seats-hint" class="field-hint"></p>
+            </div>
+
+            <div id="colour-field" class="field">
+              <span class="field-label" id="colour-label">You play</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="colour-label">
+                <label><input type="radio" name="colour" value="white" /><span>White</span></label>
+                <label><input type="radio" name="colour" value="black" /><span>Black</span></label>
+                <label><input type="radio" name="colour" value="random" /><span>Either</span></label>
+              </div>
+            </div>
+
+            <div id="bot-fields" class="bot-fields">
+              <div class="field">
+                <span class="field-label" id="brain-label">How the bot thinks</span>
+                <div class="segmented segmented-small" role="radiogroup" aria-labelledby="brain-label">
+                  <label title="Minimax: tries every move a few steps deep"
+                    ><input type="radio" name="brain" value="minimax" /><span>Looks ahead</span></label
+                  >
+                  <label title="Monte Carlo Tree Search: explores the most promising lines first"
+                    ><input type="radio" name="brain" value="mcts" /><span>Explores</span></label
+                  >
+                </div>
+                <p class="field-hint"><a href="#bot-lab" class="text-link">What’s the difference?</a></p>
+              </div>
+              <div class="field">
+                <span class="field-label" id="level-label">Bot level</span>
+                <div id="levels" class="segmented segmented-small" role="radiogroup" aria-labelledby="level-label"></div>
+                <p id="level-blurb" class="field-hint"></p>
+              </div>
+            </div>
+            <p id="friend-hint" class="field-hint friend-hint" hidden></p>
+
+            <p id="resume-line" class="resume-line" hidden>
+              <button id="resume" type="button" class="btn btn-quiet"></button>
+            </p>
+            <button id="play" type="button" class="btn btn-primary btn-play"></button>
+          </div>
+        </section>
+
+        <!-- ---------- Modes: every mode, with its rules and a demo ---------- -->
+        <section id="page-modes" class="home-page modes-page" data-page="modes" aria-labelledby="modes-title" hidden>
+          <div class="page-intro">
+            <h2 id="modes-title" class="page-title">Modes</h2>
+            <p class="page-lead">Every mode is ordinary chess with one twist. Pick one and it’s ready to play.</p>
+          </div>
+          <div id="mode-cards" class="mode-cards"></div>
+        </section>
+
+        <!-- ---------- Bot lab: how the hand-written bot thinks, and what the experiments found ---------- -->
+        <section id="page-bot-lab" class="home-page lab-page" data-page="bot-lab" aria-labelledby="lab-title" hidden>
+          <div class="page-intro">
+            <h2 id="lab-title" class="page-title">Bot lab</h2>
+            <p class="page-lead">
+              The bot is written by hand: no chess engine, no neural network. It plays every mode on this site without
+              knowing which one it is playing.
+            </p>
+          </div>
+
+          <div class="lab-section">
+            <h3 class="lab-heading">The one rule: it doesn’t know the mode</h3>
+            <p>The bot only asks the rules three questions, the same ones in every mode:</p>
+            <ol class="lab-steps">
+              <li><strong>What are the legal moves here?</strong></li>
+              <li><strong>What does the board look like after this move?</strong></li>
+              <li><strong>Is the game over, and who won?</strong></li>
+            </ol>
+            <p>
+              It never asks “is this a knight?”. Even piece values are worked out from movement: put the piece alone on an
+              empty board and count the squares it can reach, on average. That gives a rook 14 squares and a queen 22.75,
+              close to the values chess players use. So a knight that moves like a rook (Scrambled) is valued like a rook.
+              The one miss: the knight comes out at 1.9 pawns instead of 3, because an empty board can’t show its real
+              power, jumping over pieces.
+            </p>
+          </div>
+
+          <div class="lab-two">
+            <article class="lab-card">
+              <p class="kicker">Looks ahead</p>
+              <h3 class="lab-card-title">Minimax</h3>
+              <p>
+                Tries every move, every reply, and every reply to that, a few moves deep. It assumes both players always
+                pick their best move, and plays the move whose worst case is best.
+              </p>
+              <p>
+                <strong>Alpha-beta</strong> skips branches that can’t change the answer, so it can look deeper in the same
+                time. When the depth runs out it follows captures until the board is quiet, so it doesn’t stop in the
+                middle of a trade.
+              </p>
+            </article>
+            <article class="lab-card">
+              <p class="kicker">Explores</p>
+              <h3 class="lab-card-title">Monte Carlo Tree Search</h3>
+              <p>
+                Grows its tree unevenly. It keeps a running score for every move and spends more and more time on the moves
+                that keep doing well, while still checking rarely-tried ones now and then.
+              </p>
+              <p>
+                The textbook version plays <strong>random games to the end</strong> to judge a position. Ours asks
+                minimax’s capture search instead, turned into a chance of winning. It plays the move it visited most.
+              </p>
+            </article>
+          </div>
+
+          <div class="lab-section">
+            <h3 class="lab-heading">When it can’t see everything</h3>
+            <p>
+              In Foggy and Secret King the bot gets exactly what you get: its own view, never the whole board. It
+              <strong>guesses 8 whole boards</strong> that fit what it can see (from what it last saw where), thinks about
+              each guess in its normal way, and plays the move that does best on average. A move that’s good on most boards
+              that might be real beats one that’s brilliant on one and a disaster on another.
+            </p>
+          </div>
+
+          <div class="lab-section">
+            <h3 class="lab-heading">The experiment: which way of thinking wins?</h3>
+            <p id="lab-method" class="lab-method"></p>
+            <div id="lab-scores" class="lab-scores" role="table" aria-label="MCTS’s score against minimax, per mode"></div>
+            <p class="field-hint lab-legend">
+              <span class="lab-key"></span> MCTS’s score against minimax (wins + half the draws). The thin line is the 95%
+              range: the true score is very likely inside it. 50% would mean they’re equal.
+            </p>
+            <ul class="lab-findings">
+              <li><strong>Minimax wins in almost every mode.</strong> MCTS scores about 5–26% against it.</li>
+              <li>
+                <strong>Double Move is the exception: MCTS wins 71%.</strong> A turn there is two moves, so in 0.1 s minimax
+                only sees its own turn. MCTS gets deeper on the moves that matter. No mode-specific code: it comes straight
+                from the rules.
+              </li>
+              <li id="lab-pure"></li>
+              <li>
+                <strong>More time helps minimax, not MCTS.</strong> Each bot played itself with 5× more time: minimax scored
+                80%, MCTS only 32%. MCTS averages what follows a move, and chess is full of traps with exactly one strong
+                reply that an average hides.
+              </li>
+              <li>
+                <strong>Guessing several boards beats trusting one.</strong> In Foggy, minimax guessing 8 boards scored 81%
+                against itself guessing 1, even though it then looks less deep on each.
+              </li>
+            </ul>
+            <figure class="lab-figure">
+              <div class="lab-chart-scroll">
+                <img id="lab-chart" alt="Chart: MCTS and pure MCTS against minimax in each mode, and MCTS’s score in classic chess as thinking time grows." width="920" height="824" loading="lazy" />
+              </div>
+              <figcaption class="field-hint">
+                The full chart from the experiments. <a id="lab-chart-link" class="text-link" target="_blank" rel="noopener">Open it full size</a>.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lab-section">
+            <h3 class="lab-heading">Honest limits</h3>
+            <ul class="lab-findings">
+              <li>The engine is written to be clear, not fast: about 10,000 positions a second, so thinking times are short.</li>
+              <li>The bot only counts material and reach. It knows nothing about king safety or pawn structure, on purpose: those ideas belong to classic chess.</li>
+              <li>In the fog, each guessed board is searched as if the bot could see it, so it never plays a move just to find out where things are.</li>
+            </ul>
+          </div>
+
+          <div class="lab-cta">
+            <button id="lab-play" type="button" class="btn btn-primary">Play against the bot</button>
+          </div>
+        </section>
+
+        <!-- ---------- Profile: name, token, settings and results, saved in this browser ---------- -->
+        <section id="page-profile" class="home-page profile-page" data-page="profile" aria-labelledby="profile-title" hidden>
+          <header class="profile-head">
+            <span id="profile-token" class="token token-large" aria-hidden="true"></span>
+            <div>
+              <h2 id="profile-title" class="page-title">Your profile</h2>
+              <p class="field-hint">Saved in this browser only. No account needed.</p>
+            </div>
+          </header>
+
+          <div class="profile-grid">
+            <div class="profile-card">
+              <label class="field">
+                <span class="field-label">Name</span>
+                <input id="profile-name" class="text-input" type="text" maxlength="24" autocomplete="nickname" />
+              </label>
+              <div class="field">
+                <span class="field-label" id="avatar-label">Token</span>
+                <div id="avatar-pieces" class="swatches" role="radiogroup" aria-labelledby="avatar-label"></div>
+                <div id="avatar-colours" class="swatches" role="radiogroup" aria-label="Token colour"></div>
+              </div>
+            </div>
+
+            <div class="profile-card">
+              <div class="field">
+                <span class="field-label" id="settings-label">Settings</span>
+                <div class="settings" role="group" aria-labelledby="settings-label">
+                  <label class="switch-row">
+                    <span>Sound<small>Soft wooden knocks when pieces move</small></span>
+                    <input id="setting-sound" class="switch" type="checkbox" role="switch" />
+                  </label>
+                  <div class="switch-row theme-row">
+                    <span id="theme-label">Look<small>Dark is an evening table</small></span>
+                    <div class="segmented segmented-small theme-choice" role="radiogroup" aria-labelledby="theme-label">
+                      <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+                      <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+                      <label><input type="radio" name="theme" value="auto" /><span>Auto</span></label>
+                    </div>
+                  </div>
+                  <label class="switch-row" id="setting-vibrate-row">
+                    <span>Vibration<small>A light buzz when a piece lands</small></span>
+                    <input id="setting-vibrate" class="switch" type="checkbox" role="switch" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Your results</span>
+            <div class="stats-wrap">
+              <table id="stats" class="stats"></table>
+            </div>
+            <p class="field-hint">
+              Wins, draws and losses. “All” is every bot level together. Games with a friend on this device aren’t counted.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= Game screen ================= -->
+    <div id="game-view" class="view game-view" hidden>
+      <header class="game-bar">
+        <button id="back-home" type="button" class="btn btn-quiet back-home">Home</button>
+        <h1 id="game-title" class="game-title"></h1>
+        <a href="#profile" class="profile-chip" data-profile-chip aria-label="Your profile"></a>
+      </header>
+
+      <main class="layout">
+        <!-- Hidden-information games between friends: covers everything between turns. -->
+        <div id="pass-screen" class="pass-screen" hidden>
+          <div class="pass-panel" role="dialog" aria-labelledby="pass-title" aria-describedby="pass-body">
+            <span id="pass-emblem" class="end-emblem pass-emblem" aria-hidden="true"></span>
+            <h2 id="pass-title" class="end-title"></h2>
+            <p id="pass-body" class="pass-body"></p>
+            <button id="pass-show" type="button" class="btn btn-primary"></button>
+          </div>
+        </div>
+        <!-- The board goes here. -->
+        <section id="board-area" class="board-area" aria-label="Board">
+          <!-- Online, before the game starts: joining, the link to share, or what went wrong. -->
+          <div id="online-card" class="end-card online-card" hidden>
+            <div class="end-card-panel" role="dialog" aria-labelledby="online-title" aria-describedby="online-body">
+              <span id="online-emblem" class="end-emblem" aria-hidden="true"></span>
+              <h2 id="online-title" class="end-title"></h2>
+              <p id="online-body" class="online-body"></p>
+              <div id="online-share" class="share" hidden>
+                <div class="share-row">
+                  <input id="online-link" class="text-input share-link" type="text" readonly aria-label="Link for your friend" />
+                  <button id="online-copy" type="button" class="btn btn-primary share-copy">Copy link</button>
+                </div>
+                <!-- Phones and tablets: the device's own share sheet (Messages, WhatsApp...), where the browser has one. -->
+                <button id="online-send" type="button" class="btn share-send" hidden>Send the link…</button>
+                <p id="online-hint" class="field-hint"></p>
+              </div>
+              <!-- Team modes: several seats are free, so pick one. -->
+              <div id="online-seats" class="seat-picks" hidden></div>
+              <p id="online-wait" class="online-wait" role="status"></p>
+              <div class="online-actions">
+                <button id="online-second" type="button" class="btn btn-primary" hidden></button>
+                <button id="online-action" type="button" class="btn"></button>
+              </div>
+            </div>
+          </div>
+          <div id="promotion" class="promotion" hidden>
+            <p>Promote to</p>
+            <div id="promotion-choices" class="promotion-choices"></div>
+          </div>
+          <!-- Shown over the middle of the board when the game ends. -->
+          <div id="end-card" class="end-card" hidden>
+            <div class="end-card-panel" role="dialog" aria-labelledby="end-title" aria-describedby="end-reason">
+              <span id="end-emblem" class="end-emblem" aria-hidden="true"></span>
+              <h2 id="end-title" class="end-title"></h2>
+              <p id="end-reason" class="end-reason"></p>
+              <p id="end-reveal" class="end-reveal" hidden></p>
+              <p id="end-detail" class="end-detail"></p>
+              <p id="end-online" class="end-online" role="status" hidden></p>
+              <div class="end-actions">
+                <button id="end-rematch" type="button" class="btn btn-primary">Rematch</button>
+                <button id="end-home" type="button" class="btn">Back to home</button>
+              </div>
+              <button id="end-look" type="button" class="btn btn-quiet end-look">Look at the board</button>
+            </div>
+            <!-- A win's burst of wood chips, a draw's ripple (celebrate.ts). -->
+            <div id="end-celebrate" class="celebrate-layer" aria-hidden="true"></div>
+          </div>
+          <p class="sideways-hint">Tip: turn your phone sideways for a bigger board.</p>
+        </section>
+
+        <aside id="game-panel" class="panel">
+          <!-- Online: both players, whose move it is, and who's connected. -->
+          <div id="players" class="players" hidden></div>
+          <!-- Team modes: the turn order, with the turn being played now picked out. -->
+          <ol id="turn-strip" class="turn-strip" aria-label="Turn order" hidden></ol>
+          <div class="status-block">
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <p id="bot-info" class="bot-info"></p>
+            <!-- Against the bot: ask what the bot would play in your place. The answer is drawn on the board. -->
+            <div id="hint-row" class="hint-row" hidden>
+              <button id="hint" class="btn btn-small hint-btn" type="button">What would the bot do?</button>
+              <p id="hint-text" class="hint-text" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- What's happening in this mode right now (next swap, lava countdown...), and who moves how. -->
+          <section id="mode-box" class="mode-box" aria-label="Mode right now">
+            <p id="mode-live" class="mode-live"></p>
+            <div id="movement-table" class="movement-table"></div>
+          </section>
+
+          <div id="reserves" class="reserves" hidden></div>
+
+          <div class="control-block">
+          <div class="controls">
+            <button id="new-game" class="btn btn-primary" type="button">New game</button>
+            <button id="undo" class="btn" type="button">Undo</button>
+            <button id="flip" class="btn" type="button">Flip board</button>
+            <button id="resign" class="btn" type="button">Resign</button>
+            <button id="show-result" class="btn" type="button" hidden>Show result</button>
+          </div>
+          <label class="toggle" id="auto-flip-row">
+            <input id="auto-flip" type="checkbox" />
+            Turn the board to whoever’s move it is
+          </label>
+          </div>
+
+          <!-- Moves · Mode · Bot. The Bot tab is only there when a bot plays. -->
+          <section class="side-tabs">
+            <div class="tab-list" role="tablist" aria-label="About this game">
+              <button id="side-tab-moves" class="tab" type="button" role="tab" aria-controls="side-moves" data-side-tab="moves">Moves</button>
+              <button id="side-tab-mode" class="tab" type="button" role="tab" aria-controls="side-mode" data-side-tab="mode">Mode</button>
+              <button id="side-tab-bot" class="tab" type="button" role="tab" aria-controls="side-bot" data-side-tab="bot">Bot</button>
+            </div>
+
+            <div id="side-moves" class="tab-panel" role="tabpanel" aria-labelledby="side-tab-moves" tabindex="0">
+              <ol id="moves" class="moves" aria-label="Moves"></ol>
+              <div id="captured" class="captured">
+                <div><span class="captured-label">White took</span> <span id="captured-white" class="captured-pieces"></span></div>
+                <div><span class="captured-label">Black took</span> <span id="captured-black" class="captured-pieces"></span></div>
+              </div>
+            </div>
+
+            <div id="side-mode" class="tab-panel" role="tabpanel" aria-labelledby="side-tab-mode" tabindex="0" hidden>
+              <p id="game-mode-summary" class="tab-lead"></p>
+              <ul id="game-mode-rules" class="rule-list"></ul>
+              <button id="game-demo" type="button" class="demo-link">Watch a 10-second demo</button>
+            </div>
+
+            <div id="side-bot" class="tab-panel" role="tabpanel" aria-labelledby="side-tab-bot" tabindex="0" hidden>
+              <p id="bot-level-line" class="tab-lead"></p>
+              <p class="field-label">How it chose its last move</p>
+              <p id="bot-why-text" class="bot-why-text"></p>
+              <p class="field-hint"><a href="#bot-lab" class="text-link">How the bot thinks</a></p>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- ================= "Are you sure?" ================= -->
+    <!-- Our own confirm box: the browser's built-in confirm() can be blocked (it is in some embedded browsers). -->
+    <dialog id="ask-dialog" class="ask-dialog" aria-labelledby="ask-title" aria-describedby="ask-body">
+      <form method="dialog" class="ask-form">
+        <h2 id="ask-title" class="ask-title"></h2>
+        <p id="ask-body" class="ask-body"></p>
+        <div class="ask-actions">
+          <button id="ask-cancel" class="btn" value="cancel"></button>
+          <button id="ask-ok" class="btn btn-primary" value="ok"></button>
+        </div>
+      </form>
+    </dialog>
+
+  </body>
+</html>

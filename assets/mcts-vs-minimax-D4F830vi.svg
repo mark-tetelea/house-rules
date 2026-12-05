@@ -1,0 +1,137 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 824' width='920' height='824' role='img' aria-labelledby='t d'>
+<title id='t'>MCTS against minimax, per game mode and per thinking time</title>
+<desc id='d'>Score of MCTS and pure MCTS against minimax in each mode at 0.1 s per move, with 95% intervals; and MCTS's score in classic chess as thinking time grows.</desc>
+<rect width='920' height='824' fill='#fcfaf6'/>
+<text x='24' y='34' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='19' font-weight='700' fill='#2b2118'>Score against minimax (wins + ½ draws)</text>
+<circle cx='30' cy='58' r='5' fill='#2a78d6'/>
+<text x='41' y='62' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#2b2118'>MCTS (improved: capture-search judge)</text>
+<circle cx='290' cy='58' r='5' fill='#eb6834'/>
+<text x='301' y='62' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#2b2118'>pure MCTS (random playouts, no evaluation)</text>
+<text x='896' y='34' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>bars = 95% interval · 100 games each</text>
+<line x1='170' y1='84' x2='170' y2='444' stroke='#e6e0d6' stroke-width='1'/>
+<text x='170' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>0%</text>
+<line x1='267.5' y1='84' x2='267.5' y2='444' stroke='#e6e0d6' stroke-width='1'/>
+<text x='267.5' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>25%</text>
+<line x1='365' y1='84' x2='365' y2='444' stroke='#b9ad9c' stroke-width='1' stroke-dasharray='4 3'/>
+<text x='365' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>50%</text>
+<line x1='462.5' y1='84' x2='462.5' y2='444' stroke='#e6e0d6' stroke-width='1'/>
+<text x='462.5' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>75%</text>
+<line x1='560' y1='84' x2='560' y2='444' stroke='#e6e0d6' stroke-width='1'/>
+<text x='560' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>100%</text>
+<text x='365' y='482' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>0.1 s per move, both bots · 50% = as strong as minimax</text>
+<text x='365' y='500' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>* hidden information: both bots guess boards they can't fully see, 0.25 s per move</text>
+<text x='156' y='118' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Classic</text>
+<line x1='188.7480781139151' y1='107' x2='233.2828613169103' y2='107' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='205.1' cy='107' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='241.2828613169103' y='111' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>9%</text>
+<line x1='170' y1='121' x2='184.42797491564073' y2='121' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='121' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='162' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Scrambled Abilities</text>
+<line x1='191.5391312291231' y1='151' x2='238.0032487033895' y2='151' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='209' cy='151' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='246.0032487033895' y='155' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>10%</text>
+<line x1='170' y1='165' x2='184.42797491564073' y2='165' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='165' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='206' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Zombies</text>
+<line x1='223.6258441851201' y1='195' x2='284.78666101510794' y2='195' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='249.95' cy='195' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='292.78666101510794' y='199' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>21%</text>
+<line x1='170' y1='209' x2='184.42797491564073' y2='209' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='209' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='250' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Double Move</text>
+<line x1='409.69760773396905' y1='239' x2='478.04264280146185' y2='239' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='446.9' cy='239' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='486.04264280146185' y='243' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>71%</text>
+<line x1='170' y1='253' x2='184.42797491564073' y2='253' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='253' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='294' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Reshuffle</text>
+<line x1='187.3779126542086' y1='283' x2='230.89730652577325' y2='283' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='203.15' cy='283' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='238.89730652577325' y='287' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>9%</text>
+<line x1='170' y1='297' x2='184.42797491564073' y2='297' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='297' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='338' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Vampiric</text>
+<line x1='195.83783604246096' y1='327' x2='244.9717046425824' y2='327' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='214.85' cy='327' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='252.9717046425824' y='331' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>12%</text>
+<line x1='170' y1='341' x2='184.42797491564073' y2='341' stroke='#eb6834' stroke-width='2' stroke-linecap='round'/>
+<circle cx='170' cy='341' r='5' fill='#eb6834' stroke='#fcfaf6' stroke-width='2'/>
+<text x='156' y='382' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Foggy*</text>
+<line x1='241.77785469524719' y1='371' x2='307.94757326426037' y2='371' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='271.4' cy='371' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='315.94757326426037' y='375' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>26%</text>
+<text x='156' y='426' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' fill='#2b2118' text-anchor='end'>Secret King*</text>
+<line x1='178.4019109679623' y1='415' x2='213.5832664561144' y2='415' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='189.5' cy='415' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='221.5832664561144' y='419' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>5%</text>
+<text x='610' y='72' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#2b2118'>Classic: more time for both</text>
+<line x1='640' y1='444' x2='880' y2='444' stroke='#e6e0d6' stroke-width='1'/>
+<text x='632' y='448' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>0%</text>
+<line x1='640' y1='354' x2='880' y2='354' stroke='#e6e0d6' stroke-width='1'/>
+<text x='632' y='358' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>25%</text>
+<line x1='640' y1='264' x2='880' y2='264' stroke='#b9ad9c' stroke-width='1' stroke-dasharray='4 3'/>
+<text x='632' y='268' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>50%</text>
+<line x1='640' y1='174' x2='880' y2='174' stroke='#e6e0d6' stroke-width='1'/>
+<text x='632' y='178' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>75%</text>
+<line x1='640' y1='84' x2='880' y2='84' stroke='#e6e0d6' stroke-width='1'/>
+<text x='632' y='88' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>100%</text>
+<text x='640' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>0.1 s</text>
+<text x='768.9384576833156' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>0.5 s</text>
+<text x='880' y='462' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>2 s</text>
+<text x='760' y='482' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>thinking time per move (log scale)</text>
+<polyline points='640,411.6 768.9384576833156,444 880,440.4' fill='none' stroke='#2a78d6' stroke-width='2'/>
+<line x1='640' y1='426.69408174100147' x2='640' y2='385.5850510920828' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='640' cy='411.6' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='649' y='404.6' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>9%</text>
+<line x1='768.9384576833156' y1='444' x2='768.9384576833156' y2='430.6818693086393' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='768.9384576833156' cy='444' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='777.9384576833156' y='437' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>0%</text>
+<line x1='880' y1='443.363740836403' x2='880' y2='424.3844910860635' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='880' cy='440.4' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<text x='889' y='433.4' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13'  fill='#2b2118'>1%</text>
+<text x='24' y='522' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#2b2118'>Foggy: guessing k boards per move, against guessing 1</text>
+<line x1='170' y1='728' x2='560' y2='728' stroke='#e6e0d6' stroke-width='1'/>
+<text x='162' y='732' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>0%</text>
+<line x1='170' y1='683' x2='560' y2='683' stroke='#e6e0d6' stroke-width='1'/>
+<text x='162' y='687' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>25%</text>
+<line x1='170' y1='638' x2='560' y2='638' stroke='#b9ad9c' stroke-width='1' stroke-dasharray='4 3'/>
+<text x='162' y='642' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>50%</text>
+<line x1='170' y1='593' x2='560' y2='593' stroke='#e6e0d6' stroke-width='1'/>
+<text x='162' y='597' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>75%</text>
+<line x1='170' y1='548' x2='560' y2='548' stroke='#e6e0d6' stroke-width='1'/>
+<text x='162' y='552' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='end'>100%</text>
+<text x='170' y='746' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>1</text>
+<text x='267.5' y='746' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>2</text>
+<text x='365' y='746' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>4</text>
+<text x='462.5' y='746' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>8</text>
+<text x='560' y='746' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>16</text>
+<text x='365' y='766' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' text-anchor='middle'>boards guessed per move (log scale) · same 0.25 s per move, shared between them</text>
+<polyline points='167,638 264.5,609.2 362,587.6 459.5,582.2 557,584' fill='none' stroke='#3f7d5a' stroke-width='2'/>
+<line x1='167' y1='638' x2='167' y2='638' stroke='#3f7d5a' stroke-width='2' stroke-linecap='round'/>
+<circle cx='167' cy='638' r='5' fill='#3f7d5a' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='264.5' y1='626.7004178150403' x2='264.5' y2='593.8304830955774' stroke='#3f7d5a' stroke-width='2' stroke-linecap='round'/>
+<circle cx='264.5' cy='609.2' r='5' fill='#3f7d5a' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='362' y1='603.9269624870005' x2='362' y2='575.0021141065804' stroke='#3f7d5a' stroke-width='2' stroke-linecap='round'/>
+<circle cx='362' cy='587.6' r='5' fill='#3f7d5a' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='459.5' y1='598.0022433274542' x2='459.5' y2='570.5263771868676' stroke='#3f7d5a' stroke-width='2' stroke-linecap='round'/>
+<circle cx='459.5' cy='582.2' r='5' fill='#3f7d5a' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='557' y1='599.9895731467705' x2='557' y2='572.0058660606378' stroke='#3f7d5a' stroke-width='2' stroke-linecap='round'/>
+<circle cx='557' cy='584' r='5' fill='#3f7d5a' stroke='#fcfaf6' stroke-width='2'/>
+<circle cx='600' cy='560' r='5' fill='#3f7d5a'/>
+<text x='611' y='564' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#2b2118'>minimax with k boards vs with 1</text>
+<polyline points='173,638 270.5,639.8 368,603.8 465.5,612.8 563,616.4' fill='none' stroke='#2a78d6' stroke-width='2'/>
+<line x1='173' y1='638' x2='173' y2='638' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='173' cy='638' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='270.5' y1='657.0407058337049' x2='270.5' y2='622.4261128593814' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='270.5' cy='639.8' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='368' y1='621.1272310603202' x2='368' y2='589.0032137710383' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='368' cy='603.8' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='465.5' y1='630.3766040339083' x2='465.5' y2='597.0879342628823' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='465.5' cy='612.8' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<line x1='563' y1='634.0227671227215' x2='563' y2='600.3754085602419' stroke='#2a78d6' stroke-width='2' stroke-linecap='round'/>
+<circle cx='563' cy='616.4' r='5' fill='#2a78d6' stroke='#fcfaf6' stroke-width='2'/>
+<circle cx='600' cy='584' r='5' fill='#2a78d6'/>
+<text x='611' y='588' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#2b2118'>MCTS with k boards vs with 1</text>
+<text x='600' y='620' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' >Above 50%: more guesses help,</text>
+<text x='600' y='638' font-family='Alegreya Sans, Helvetica, Arial, sans-serif' font-size='13' fill='#6f6458' >even though each one is searched less.</text>
+</svg>

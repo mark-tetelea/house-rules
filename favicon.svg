@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A tiny board in its wooden frame: four squares of maple and walnut, and a green move dot. -->
+  <clipPath id="b"><rect x="9" y="9" width="46" height="46" rx="7"/></clipPath>
+  <rect width="64" height="64" rx="16" fill="#5c3b22"/>
+  <g clip-path="url(#b)">
+    <rect x="9" y="9" width="23" height="23" fill="#ecd3a6"/>
+    <rect x="32" y="9" width="23" height="23" fill="#a9754b"/>
+    <rect x="9" y="32" width="23" height="23" fill="#a9754b"/>
+    <rect x="32" y="32" width="23" height="23" fill="#ecd3a6"/>
+  </g>
+  <circle cx="43.5" cy="43.5" r="6" fill="#2f5d46"/>
+</svg>
